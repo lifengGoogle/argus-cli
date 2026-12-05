@@ -59,8 +59,8 @@ func TestHelpAndVersion_SelfDescribeEntries(t *testing.T) {
 			continue
 		}
 		if args[0] == "--version" {
-			// --version 与 version 等价，输出三字段版本探针结构（无 ok 字段属预期）
-			if m["version"] != "0.1.0" || m["contract_version"] != float64(1) {
+			// --version 与 version 等价，输出版本探针结构（无 ok 字段属预期）；版本号经 ldflags 注入，断言取运行时生效值
+			if m["version"] != contract.EffectiveVersion() || m["contract_version"] != float64(1) {
 				t.Errorf("--version 应与 version 等价: %s", lines[0])
 			}
 			continue

@@ -7,7 +7,9 @@ package cli
 import (
 	"context"
 	"io"
+	"net/http"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -32,10 +34,13 @@ type globalOpts struct {
 
 // App 持有 CLI 的可替换 IO 与存储依赖（便于单测与 E2E）。
 type App struct {
-	Stdout io.Writer
-	Stderr io.Writer
-	Store  *credential.Store
-	Now    func() time.Time
+	Stdout     io.Writer
+	Stderr     io.Writer
+	Store      *credential.Store
+	Now        func() time.Time
+	UpdateExe  string              // 自更新目标二进制路径覆盖（默认 os.Executable，测试注入）
+	Getenv     func(string) string // 环境变量读取覆盖（默认 os.Getenv，测试注入）
+	HTTPClient *http.Client        // 自更新 HTTP 客户端覆盖（测试注入）
 }
 
 // DefaultApp 返回生产 CLI 实例。
@@ -85,6 +90,8 @@ func (a *App) Run(argv []string) int {
 		return a.runInvoke(g, rest[1:])
 	case "query":
 		return a.runQuery(g, rest[1:])
+	case "update":
+		return a.runUpdate(g, rest[1:])
 	default:
 		return a.emitFail(g, g.traceID, "", contract.NewError(contract.CodeParamInvalid).WithMessage("未知子命令："+rest[0]+"，输入 help 查看可用子命令"))
 	}
@@ -177,14 +184,21 @@ func (a *App) runVersion(g globalOpts, argv []string) int {
 	if len(argv) > 0 {
 		return a.emitFail(g, g.traceID, "", contract.NewError(contract.CodeParamUnknown).WithMessage("version 不接受额外参数"))
 	}
+	// 版本探针结构只增不改（3.4）：commit / build_date / os_arch 为分发升级链路新增字段。
 	out := struct {
 		Version              string `json:"version"`
 		ContractVersion      int    `json:"contract_version"`
 		MinSupportedContract int    `json:"min_supported_contract"`
+		BuildCommit          string `json:"commit"`
+		BuildDate            string `json:"build_date"`
+		OSArch               string `json:"os_arch"`
 	}{
-		Version:              contract.CLIVersion,
+		Version:              contract.EffectiveVersion(),
 		ContractVersion:      contract.ContractVersion,
 		MinSupportedContract: contract.MinSupportedContract,
+		BuildCommit:          contract.BuildCommit,
+		BuildDate:            contract.BuildDate,
+		OSArch:               runtime.GOOS + "/" + runtime.GOARCH,
 	}
 	_ = render.WriteJSON(a.Stdout, out, g.pretty)
 	return 0
@@ -209,7 +223,7 @@ func (a *App) runHelp(g globalOpts) int {
 		SchemaVersion: contract.SchemaVersion,
 		OK:            true,
 		Binary:        "argus-cli",
-		Version:       contract.CLIVersion,
+		Version:       contract.EffectiveVersion(),
 		Commands: []cmdHelp{
 			{"version", "argus-cli version [--json|--pretty]", "输出版本与契约版本（探针用）"},
 			{"help", "argus-cli help（或全局 --help / -h）", "输出本帮助"},
@@ -217,6 +231,7 @@ func (a *App) runHelp(g globalOpts) int {
 			{"tools", "argus-cli tools [--json] [--no-cache]", "发现当前身份有权使用的工具、参数约束与可查设备"},
 			{"invoke", "argus-cli invoke <tool> [--arg k=v ...] [--args-json '{...}']", "通用工具调用入口（网关新增工具零改 CLI）"},
 			{"query", "argus-cli query --device ID --start T --end T [--min-level L] [--keyword TEXT] [--limit N]", "argus.query 的语法糖：按设备与时间窗只读查询日志"},
+			{"update", "argus-cli update [--check]", "自更新：检查并升级到最新 Release（brew / go install 托管安装时给出对应升级命令）"},
 		},
 		GlobalFlags: []string{
 			"--json", "--pretty", "--dry-run", "--trace-id <id>", "--timeout <dur>", "--verbose", "--help", "--version",
