@@ -30,6 +30,13 @@
 - 真实 openssh / 真实跳板联调（P3-1）；Linux 实机 `strace`/`systemd-cgtop` 采样。
 - AC-26 的 SIGHUP 进程级集成测试（当前为 Load/SetQuerier 层断言）。
 
+## [0.2.2] - 2026-12-05
+
+### Fixed（修复）
+
+- **Release 产物下载增加 `api.github.com` octet-stream 回退**：`argus-cli update` 与 `install.sh` 先走 `browser_download_url`（github.com 下载 CDN），失败自动回退 API 资产端点——受限网络下 `github.com` 与 `api.github.com` 可达性常常不同（本机实测：CDN 持续超时期间 API 端点全程可用）；内网镜像经 `ARGUS_UPDATE_API_BASE` 同构回退。
+- `install.sh` 修复目标目录不存在时被误判不可写的问题（先 `mkdir -p` 再检查可写）。
+
 ## [0.2.1] - 2026-12-05
 
 ### Fixed（修复）

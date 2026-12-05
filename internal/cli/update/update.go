@@ -35,6 +35,7 @@ type Release struct {
 
 // ReleaseAsset 是 Release 下的一个产物文件。
 type ReleaseAsset struct {
+	ID                 int64  `json:"id"`
 	Name               string `json:"name"`
 	BrowserDownloadURL string `json:"browser_download_url"`
 }
@@ -145,8 +146,8 @@ func compareParts(a, b [3]int) int {
 }
 
 // DownloadVerified 下载产物并强制校验 sha256（与 checksums.txt 对应行比对，缺失/不符均拒绝）。
-func DownloadVerified(ctx context.Context, hc *http.Client, asset, checksums ReleaseAsset) ([]byte, error) {
-	sums, err := httpGet(ctx, hc, checksums.BrowserDownloadURL)
+func DownloadVerified(ctx context.Context, hc *http.Client, apiBase string, asset, checksums ReleaseAsset) ([]byte, error) {
+	sums, err := fetchAssetBytes(ctx, hc, apiBase, checksums)
 	if err != nil {
 		return nil, fmt.Errorf("下载 checksums.txt 失败: %w", err)
 	}
@@ -154,7 +155,7 @@ func DownloadVerified(ctx context.Context, hc *http.Client, asset, checksums Rel
 	if err != nil {
 		return nil, err
 	}
-	data, err := httpGet(ctx, hc, asset.BrowserDownloadURL)
+	data, err := fetchAssetBytes(ctx, hc, apiBase, asset)
 	if err != nil {
 		return nil, fmt.Errorf("下载 %s 失败: %w", asset.Name, err)
 	}
@@ -189,6 +190,37 @@ func httpGet(ctx context.Context, hc *http.Client, url string) ([]byte, error) {
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
+	return io.ReadAll(io.LimitReader(resp.Body, maxBinaryBytes))
+}
+
+// fetchAssetBytes 下载 Release 产物：先走 browser_download_url（github.com 下载 CDN）；
+// 失败时回退 api.github.com 的 octet-stream 资产端点——两者可达性常常不同
+// （受限网络下 api.github.com 往往仍通），内网镜像走 ARGUS_UPDATE_API_BASE 同构路径。
+func fetchAssetBytes(ctx context.Context, hc *http.Client, apiBase string, asset ReleaseAsset) ([]byte, error) {
+	data, directErr := httpGet(ctx, hc, asset.BrowserDownloadURL)
+	if directErr == nil {
+		return data, nil
+	}
+	if asset.ID == 0 {
+		return nil, directErr
+	}
+	if apiBase == "" {
+		apiBase = DefaultAPIBase
+	}
+	apiURL := strings.TrimRight(apiBase, "/") + "/repos/lifengGoogle/argus-cli/releases/assets/" + strconv.FormatInt(asset.ID, 10)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, apiURL, nil)
+	if err != nil {
+		return nil, directErr
+	}
+	req.Header.Set("Accept", "application/octet-stream")
+	resp, err := hc.Do(req)
+	if err != nil || resp.StatusCode != http.StatusOK {
+		if resp != nil {
+			_ = resp.Body.Close()
+		}
+		return nil, directErr // 回退失败保留原始错误语义
+	}
+	defer resp.Body.Close()
 	return io.ReadAll(io.LimitReader(resp.Body, maxBinaryBytes))
 }
 
@@ -321,7 +353,7 @@ func Run(ctx context.Context, d Deps) (*Result, *contract.ErrorBody) {
 		return nil, contract.NewError(contract.CodeCLIConfigInvalid).
 			WithMessage("最新 Release 缺少 checksums.txt，拒绝无校验更新")
 	}
-	tgz, derr := DownloadVerified(ctx, d.HTTPClient, asset, checksums)
+	tgz, derr := DownloadVerified(ctx, d.HTTPClient, getenv("ARGUS_UPDATE_API_BASE"), asset, checksums)
 	if derr != nil {
 		return nil, contract.NewError(contract.CodeNetworkUnreachable).WithMessage(derr.Error())
 	}

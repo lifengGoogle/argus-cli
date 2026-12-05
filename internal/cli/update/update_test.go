@@ -134,16 +134,16 @@ func hexSum(b []byte) string {
 func serveRelease(t *testing.T, assetName string, assetBody []byte, includeChecksums bool, extraMux func(r *http.ServeMux)) *httptest.Server {
 	t.Helper()
 	mux := http.NewServeMux()
-	assets := []map[string]string{{"name": assetName, "browser_download_url": ""}}
+	assets := []map[string]any{{"id": 42, "name": assetName, "browser_download_url": ""}}
 	checksums := ""
 	if includeChecksums {
 		checksums = hexSum(assetBody) + "  " + assetName + "\n"
-		assets = append(assets, map[string]string{"name": "checksums.txt", "browser_download_url": ""})
+		assets = append(assets, map[string]any{"id": 43, "name": "checksums.txt", "browser_download_url": ""})
 	}
 	srv := httptest.NewServer(mux)
 	meta := map[string]any{"tag_name": "v0.2.0"}
 	for _, a := range assets {
-		a["browser_download_url"] = srv.URL + "/dl/" + a["name"]
+		a["browser_download_url"] = srv.URL + "/dl/" + a["name"].(string)
 	}
 	meta["assets"] = assets
 	bin, _ := json.Marshal(meta)
@@ -154,6 +154,21 @@ func serveRelease(t *testing.T, assetName string, assetBody []byte, includeCheck
 		_, _ = w.Write(assetBody)
 	})
 	mux.HandleFunc("/dl/checksums.txt", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(checksums))
+	})
+	// API octet-stream 资产端点（fetchAssetBytes 回退路径）
+	mux.HandleFunc("/repos/lifengGoogle/argus-cli/releases/assets/42", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Accept") != "application/octet-stream" {
+			w.WriteHeader(http.StatusNotAcceptable)
+			return
+		}
+		_, _ = w.Write(assetBody)
+	})
+	mux.HandleFunc("/repos/lifengGoogle/argus-cli/releases/assets/43", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Accept") != "application/octet-stream" {
+			w.WriteHeader(http.StatusNotAcceptable)
+			return
+		}
 		_, _ = w.Write([]byte(checksums))
 	})
 	if extraMux != nil {
@@ -244,6 +259,60 @@ func TestUpdate_GoInstallManaged_RefusedWithInstallCommand(t *testing.T) {
 	_, eb := Run(context.Background(), d)
 	if eb == nil || !strings.Contains(eb.Message, "go install github.com/lifengGoogle/argus-cli") {
 		t.Fatalf("go install 场景应给出对应命令: %+v", eb)
+	}
+}
+
+func TestUpdate_DirectDownloadFails_FallsBackToAPIAssetEndpoint(t *testing.T) {
+	assetName := "argus-cli_0.2.0_darwin_arm64.tar.gz"
+	tgz := makeTgz(t, "argus-cli", "NEWBIN-via-api-fallback")
+	mux := http.NewServeMux()
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	meta := map[string]any{
+		"tag_name": "v0.2.0",
+		"assets": []map[string]any{
+			{"id": int64(42), "name": assetName, "browser_download_url": srv.URL + "/dl/" + assetName},
+			{"id": int64(43), "name": "checksums.txt", "browser_download_url": srv.URL + "/dl/checksums.txt"},
+		},
+	}
+	bin, _ := json.Marshal(meta)
+	mux.HandleFunc("/repos/lifengGoogle/argus-cli/releases/latest", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write(bin)
+	})
+	// 直连下载端点恒 500，模拟 github.com 下载 CDN 不可达
+	mux.HandleFunc("/dl/", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+	})
+	// API octet-stream 端点正常服务
+	checksums := hexSum(tgz) + "  " + assetName + "\n"
+	mux.HandleFunc("/repos/lifengGoogle/argus-cli/releases/assets/42", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Accept") != "application/octet-stream" {
+			w.WriteHeader(http.StatusNotAcceptable)
+			return
+		}
+		_, _ = w.Write(tgz)
+	})
+	mux.HandleFunc("/repos/lifengGoogle/argus-cli/releases/assets/43", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Accept") != "application/octet-stream" {
+			w.WriteHeader(http.StatusNotAcceptable)
+			return
+		}
+		_, _ = w.Write([]byte(checksums))
+	})
+
+	exe := filepath.Join(t.TempDir(), "argus-cli")
+	if err := os.WriteFile(exe, []byte("OLDBIN"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	res, eb := Run(context.Background(), updateDeps(exe, srv.URL))
+	if eb != nil {
+		t.Fatalf("回退下载应成功: %s", eb.Message)
+	}
+	if !res.UpdatePerformed {
+		t.Fatalf("应完成替换: %+v", res)
+	}
+	if got, _ := os.ReadFile(exe); string(got) != "NEWBIN-via-api-fallback" {
+		t.Fatalf("回退下载的二进制内容不符: %s", got)
 	}
 }
 

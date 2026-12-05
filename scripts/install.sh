@@ -41,13 +41,19 @@ need curl; need tar
 command -v sha256sum >/dev/null 2>&1 || command -v shasum >/dev/null 2>&1 \
   || die "缺少依赖命令：sha256sum 或 shasum（二选一即可）"
 
-# ---- 解析最新版本 tag（跟随 releases/latest 重定向）----
+# ---- 解析最新版本（优先 api.github.com：与 github.com 下载 CDN 可达性不同，受限网络下往往仍通）----
+API_JSON=""
 if [ -z "$WANT_VERSION" ]; then
   say "==> 查询最新版本 ..."
-  LOCATION="$(curl -fsSIL -o /dev/null -w '%{url_effective}' "https://github.com/${REPO}/releases/latest")" \
-    || die "无法访问 GitHub Releases（内网环境请设置 ARGUS_VERSION 并走镜像下载）"
-  TAG="${LOCATION##*/}"
-  case "$TAG" in v*) ;; *) die "解析最新版本失败：$LOCATION" ;; esac
+  if API_JSON="$(curl -fsSL --max-time 30 "https://api.github.com/repos/${REPO}/releases/latest")"; then
+    TAG="$(printf '%s' "$API_JSON" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/.*"tag_name": *"//;s/"$//')"
+    case "$TAG" in v*) ;; *) die "解析最新版本失败：API 响应缺少 tag_name" ;; esac
+  else
+    LOCATION="$(curl -fsSIL --max-time 30 -o /dev/null -w '%{url_effective}' "https://github.com/${REPO}/releases/latest")" \
+      || die "无法访问 GitHub Releases（内网环境请设置 ARGUS_VERSION 并走镜像下载）"
+    TAG="${LOCATION##*/}"
+    case "$TAG" in v*) ;; *) die "解析最新版本失败：$LOCATION" ;; esac
+  fi
 else
   TAG="$WANT_VERSION"
   case "$TAG" in v*) ;; *) TAG="v${TAG}" ;; esac
@@ -61,9 +67,27 @@ ASSET="argus-cli_${VERSION}_${OS}_${ARCH}.tar.gz"
 TMPDIR_DL="$(mktemp -d /tmp/argus-install.XXXXXX)"
 trap 'rm -rf "$TMPDIR_DL"' EXIT
 
+# asset_id NAME：从 Release API JSON 提取产物数字 ID（python3 优先，grep 兜底）
+asset_id() {
+  if command -v python3 >/dev/null 2>&1; then
+    printf '%s' "$API_JSON" | python3 -I -c 'import json,sys; d=json.load(sys.stdin); print(next((a["id"] for a in d.get("assets", []) if a.get("name") == sys.argv[1]), ""))' "$1"
+  else
+    printf '%s' "$API_JSON" | grep -B6 "\"name\": \"$1\"" | grep -o '"id": *[0-9]*' | head -1 | awk '{print $2}'
+  fi
+}
+
+# fetch URL API_ID OUT：优先 API octet-stream 端点（绕过 github.com 下载 CDN），失败回退直连 URL
+fetch() {
+  if [ -n "$2" ] && curl -fsSL --max-time 300 -H "Accept: application/octet-stream" \
+       -o "$3" "https://api.github.com/repos/${REPO}/releases/assets/$2"; then
+    return 0
+  fi
+  curl -fsSL --max-time 300 -o "$3" "$1"
+}
+
 say "==> 下载 ${ASSET} ..."
-curl -fsSL -o "$TMPDIR_DL/$ASSET" "${BASE}/${ASSET}" || die "下载产物失败：${BASE}/${ASSET}"
-curl -fsSL -o "$TMPDIR_DL/checksums.txt" "${BASE}/checksums.txt" || die "下载 checksums.txt 失败（无校验文件拒绝安装）"
+fetch "${BASE}/${ASSET}" "$(asset_id "$ASSET")" "$TMPDIR_DL/$ASSET" || die "下载产物失败：${BASE}/${ASSET}"
+fetch "${BASE}/checksums.txt" "$(asset_id checksums.txt)" "$TMPDIR_DL/checksums.txt" || die "下载 checksums.txt 失败（无校验文件拒绝安装）"
 
 # ---- sha256 强校验（缺失/不符一律拒绝，8.1）----
 EXPECTED="$(grep " ${ASSET}\$" "$TMPDIR_DL/checksums.txt" | awk '{print $1}')"
@@ -87,13 +111,13 @@ if [ -e "${DEST_BIN}/argus-cli" ]; then
     */Cellar/*) die "检测到 Homebrew 托管安装，请改用: brew upgrade lifengGoogle/tap/argus-cli" ;;
   esac
 fi
+mkdir -p "$DEST_BIN" 2>/dev/null || true
 if [ ! -w "$DEST_BIN" ] && [ "$(id -u)" != "0" ]; then
   say "==> 目录 ${DEST_BIN} 不可写。两种选择："
   say "    1) sudo 重跑本脚本；"
   say "    2) 指定用户目录前缀重跑：--prefix \"\$HOME/.local\"（注意把 \$HOME/.local/bin 加入 PATH）"
   die "安装目录不可写"
 fi
-mkdir -p "$DEST_BIN"
 mv "$TMPDIR_DL/argus-cli" "${DEST_BIN}/argus-cli"
 chmod 0755 "${DEST_BIN}/argus-cli"
 
