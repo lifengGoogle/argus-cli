@@ -1,0 +1,97 @@
+# GoReleaser v2 发布配置：git tag vX.Y.Z → make release（本地执行，GITHUB_TOKEN 鉴权）。
+# 产物策略（定稿决策）：
+# - argus-cli：darwin/linux × amd64/arm64 四平台独立 tar.gz，进 Homebrew tap；
+# - argus-gateway + argus-executor：仅 linux，合并为 argus-server 包（内网服务端，systemd 部署，不进 brew）；
+# - 全部产物附 checksums.txt（SHA256），install.sh 与 argus-cli update 强制校验。
+version: 2
+
+project_name: argus-cli
+
+builds:
+  - id: argus-cli
+    main: ./cmd/argus-cli
+    binary: argus-cli
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.CLIVersion={{ .Version }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildCommit={{ .ShortCommit }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildDate={{ .Date }}
+
+  - id: argus-gateway
+    main: ./cmd/argus-gateway
+    binary: argus-gateway
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.CLIVersion={{ .Version }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildCommit={{ .ShortCommit }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildDate={{ .Date }}
+
+  - id: argus-executor
+    main: ./cmd/argus-executor
+    binary: argus-executor
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.CLIVersion={{ .Version }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildCommit={{ .ShortCommit }}
+      - -X github.com/lifengGoogle/argus-cli/internal/contract.BuildDate={{ .Date }}
+
+archives:
+  # CLI 单二进制包：argus-cli_<ver>_<os>_<arch>.tar.gz
+  - id: cli
+    ids: [argus-cli]
+    name_template: "argus-cli_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+  # 服务端合并包：argus-server_<ver>_linux_<arch>.tar.gz（gateway + executor + systemd unit + RUNBOOK）
+  - id: server
+    ids: [argus-gateway, argus-executor]
+    name_template: "argus-server_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: deploy/*
+        dst: deploy
+
+checksum:
+  name_template: "checksums.txt"
+
+# 自动生成/更新 Homebrew Cask 并推送到 tap 仓库（仓库须预先存在且公开）。
+# 安装命令：brew install lifengGoogle/tap/argus-cli；升级：brew upgrade lifengGoogle/tap/argus-cli
+# 二进制未签名公证，安装后需去除 quarantine 属性（post install 钩子）。
+homebrew_casks:
+  - name: argus-cli
+    ids: [cli] # 只引用 CLI 归档；服务端 argus-server 包不进 tap
+    repository:
+      owner: lifengGoogle
+      name: homebrew-tap
+      branch: main
+    homepage: "https://github.com/lifengGoogle/argus-cli"
+    description: "Argus —— 企业 IT 系统 Agent CLI 访问层（设备日志只读查询）"
+    license: "MIT"
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/argus-cli"]
+          end
+
+release:
+  # 正式发版先出 draft 人工核对产物，确认后在 GitHub 页面点击 Publish
+  draft: true
+  mode: append
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"

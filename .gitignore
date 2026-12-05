@@ -1,4 +1,5 @@
 bin/
+dist/
 testdata/logs/big.log
 *.test
 var/
