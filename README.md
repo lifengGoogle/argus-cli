@@ -8,7 +8,7 @@
 
 - 当前版本：`v0.1.0`（契约 `contract_version=1`）
 - 首个落地场景：设备日志服务器只读查询（`argus.query`）+ WorkBuddy CLI Connector
-- 文档导航：需求/设计 `DESIGN.md` → 评审 `DESIGN-REVIEW.md` → 实施方案 `IMPLEMENTATION-PLAN.md` → 验收报告 `ACCEPTANCE-REPORT.md` → 运维手册 `deploy/RUNBOOK.md` → CLI 开发历程 `CLI-DEVLOG.md`
+- 文档导航：需求/设计 `DESIGN.md` → 评审 `DESIGN-REVIEW.md` → 实施方案 `IMPLEMENTATION-PLAN.md` → 验收报告 `ACCEPTANCE-REPORT.md` → 运维手册 `deploy/RUNBOOK.md` → CLI 开发历程 `CLI-DEVLOG.md` → Agent 提示词：调用 `connector/AGENT-PROMPT.md` / 安装 `connector/AGENT-INSTALL.md`
 
 ## 架构总览
 
