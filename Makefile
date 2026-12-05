@@ -1,12 +1,23 @@
 BIN := bin
 GO ?= go
 
-.PHONY: build test contract-check lint e2e bench fixtures clean
+# 版本三元组编译期注入（-ldflags -X）：发版走 git tag + goreleaser；
+# 本地构建取 git describe（无 tag 显示 dev），禁止裸 build 伪装成正式版本。
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
+DATE    ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+PKGVER  := github.com/lifengGoogle/argus-cli/internal/contract
+LDFLAGS := -s -w \
+	-X $(PKGVER).CLIVersion=$(VERSION:v%=%) \
+	-X $(PKGVER).BuildCommit=$(COMMIT) \
+	-X $(PKGVER).BuildDate=$(DATE)
+
+.PHONY: build test contract-check lint e2e bench fixtures release-snapshot clean
 
 build:
-	$(GO) build -o $(BIN)/argus-cli ./cmd/argus-cli
-	$(GO) build -o $(BIN)/argus-gateway ./cmd/argus-gateway
-	$(GO) build -o $(BIN)/argus-executor ./cmd/argus-executor
+	$(GO) build -ldflags '$(LDFLAGS)' -o $(BIN)/argus-cli ./cmd/argus-cli
+	$(GO) build -ldflags '$(LDFLAGS)' -o $(BIN)/argus-gateway ./cmd/argus-gateway
+	$(GO) build -ldflags '$(LDFLAGS)' -o $(BIN)/argus-executor ./cmd/argus-executor
 
 test:
 	$(GO) test -race ./...
@@ -38,5 +49,9 @@ e2e: build
 bench:
 	$(GO) test -bench=. ./internal/executor/adapter/textlog/...
 
+# 本地快照发布验证（不发布）：产物在 dist/，用于发版前核对构建矩阵与命名
+release-snapshot:
+	goreleaser release --snapshot --clean
+
 clean:
-	rm -rf $(BIN)
+	rm -rf $(BIN) dist

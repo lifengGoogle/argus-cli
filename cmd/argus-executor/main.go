@@ -28,7 +28,9 @@ func main() {
 			Binary          string `json:"binary"`
 			Version         string `json:"version"`
 			ContractVersion int    `json:"contract_version"`
-		}{"argus-executor", contract.CLIVersion, contract.ContractVersion})
+			BuildCommit     string `json:"commit"`
+			BuildDate       string `json:"build_date"`
+		}{"argus-executor", contract.EffectiveVersion(), contract.ContractVersion, contract.BuildCommit, contract.BuildDate})
 		fmt.Println(string(b))
 		return
 	}
