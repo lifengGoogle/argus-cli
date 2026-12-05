@@ -13,7 +13,6 @@
 
 ### Added（已落地）
 
-- **分发与升级链路**：三端二进制版本三元组编译期注入（`-ldflags -X`，`go install` 渠道回退 `debug.ReadBuildInfo()`）；GoReleaser v2 发布流水线（`.goreleaser.yaml`：CLI 四平台 `argus-cli_<ver>_<os>_<arch>.tar.gz` + 服务端合并包 `argus-server_<ver>_linux_<arch>.tar.gz`（含 systemd unit / RUNBOOK / mTLS 签发脚本）+ `checksums.txt`，tag 触发自动生成 Homebrew Cask 推送 `lifengGoogle/homebrew-tap`）；`argus-cli update [--check]` 自更新命令（安装方式感知：brew / go install 托管安装拒绝自替换并给出对应升级命令；tarball 安装走「GitHub Release 拉取 + sha256 强校验 + 原子替换，旧版保留 `.old` 回滚」，仅标准库实现零新增依赖；`ARGUS_DISABLE_SELF_UPDATE=1` 禁用、`ARGUS_UPDATE_API_BASE` 内网镜像同构）；`scripts/install.sh` 一键安装脚本（平台探测 → 取最新 Release → sha256 强校验 → 安装 `/usr/local/bin`，支持 `--prefix` / `ARGUS_VERSION`，brew 托管冲突检测）。
 - **S-2/S-3 Source 抽象**：`internal/executor/source`（`Stat/List/Open(offset)` 只搬字节，哨兵错误）；local 实现迁移，一期行为零变化（AC-19）。
 - **S-1 配置结构化（ADR-14）**：`devices` 支持 access profile（local/ssh），字符串简写兼容；§4.3 启动期全量校验（字符集白名单、root/path 越界、私钥 0600、指纹必填禁 TOFU、`max_conns` 之和 ≤ workers、跳板独立密钥）；未知枚举 fail-fast。
 - **S-4/S-5 ssh 接入（ADR-15/18）**：4 条固定命令模板 + 单引号包裹 + `LC_ALL=C stat`；指纹固定（目标机与跳板逐段独立）；进程内 ProxyJump（跳板不落目标机私钥）；连接池（按链路特征复用、坏连接剔除、60s 惰性回收）；ctx 取消传播。
@@ -30,6 +29,18 @@
 - `bastion-api` 堡垒机适配器（ADR-20）：待厂商协议文档（Q-5a），配置层 fail-fast 占位。
 - 真实 openssh / 真实跳板联调（P3-1）；Linux 实机 `strace`/`systemd-cgtop` 采样。
 - AC-26 的 SIGHUP 进程级集成测试（当前为 Load/SetQuerier 层断言）。
+
+## [0.2.1] - 2026-12-05
+
+### Fixed（修复）
+
+- brew 安装识别补 **Caskroom** 路径：`homebrew_casks` 安装的真实布局为 `/opt/homebrew/Caskroom/...`，此前仅认 `/Cellar/` 会漏判 brew 托管，导致 `argus-cli update` 误走 tarball 替换路径破坏 brew 管理（exit 1 + `brew upgrade` 提示的托管拒绝现为可靠行为）。
+
+## [0.2.0] - 2026-12-05
+
+### Added（新增）
+
+- **分发与升级链路**：三端二进制版本三元组编译期注入（`-ldflags -X`，`go install` 渠道回退 `debug.ReadBuildInfo()`）；GoReleaser v2 发布流水线（`.goreleaser.yaml`：CLI 四平台 `argus-cli_<ver>_<os>_<arch>.tar.gz` + 服务端合并包 `argus-server_<ver>_linux_<arch>.tar.gz`（含 systemd unit / RUNBOOK / mTLS 签发脚本）+ `checksums.txt`，tag 触发自动生成 Homebrew Cask 推送 `lifengGoogle/homebrew-tap`）；`argus-cli update [--check]` 自更新命令（安装方式感知：brew / go install 托管安装拒绝自替换并给出对应升级命令；tarball 安装走「GitHub Release 拉取 + sha256 强校验 + 原子替换，旧版保留 `.old` 回滚」，仅标准库实现零新增依赖；`ARGUS_DISABLE_SELF_UPDATE=1` 禁用、`ARGUS_UPDATE_API_BASE` 内网镜像同构）；`scripts/install.sh` 一键安装脚本（平台探测 → 取最新 Release → sha256 强校验 → 安装 `/usr/local/bin`，支持 `--prefix` / `ARGUS_VERSION`，brew 托管冲突检测）。
 
 ## [0.1.0] - 2026-12-04
 
