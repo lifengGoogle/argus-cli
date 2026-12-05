@@ -5,8 +5,8 @@
     "minVersion": "0.1.0"
   },
   "install": {
-    "darwin": "curl -fsSL https://internal-pkg.corp.local/argus-cli/install.sh | sh",
-    "linux": "curl -fsSL https://internal-pkg.corp.local/argus-cli/install.sh | sh"
+    "darwin": "brew install lifengGoogle/tap/argus-cli",
+    "linux": "curl -fsSL https://raw.githubusercontent.com/lifengGoogle/argus-cli/main/scripts/install.sh | sh"
   },
   "auth": {
     "statusCommand": ["argus-cli", "auth", "status", "--json"],

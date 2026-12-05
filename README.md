@@ -6,7 +6,7 @@
 
 在 Agent（WorkBuddy）与存量 IT 系统之间建立**受治理的 CLI 访问层**：Agent 面对的是带约束的受治理命令而非原生 Shell，每次调用做四元组判定（Agent 身份、委托用户、目标工具、调用参数），只读先行、结构性防崩溃、全量审计可追溯、零后端凭据扩散。
 
-- 当前版本：`v0.1.0`（契约 `contract_version=1`）
+- 当前版本：`v0.1.0`（契约 `contract_version=1`）；二进制版本号经 `-ldflags` 编译期注入，`argus-cli version` 自报
 - 首个落地场景：设备日志服务器只读查询（`argus.query`）+ WorkBuddy CLI Connector
 - 文档导航：需求/设计 `DESIGN.md` → 评审 `DESIGN-REVIEW.md` → 实施方案 `IMPLEMENTATION-PLAN.md` → 验收报告 `ACCEPTANCE-REPORT.md` → 运维手册 `deploy/RUNBOOK.md` → CLI 开发历程 `CLI-DEVLOG.md` → Agent 提示词：调用 `connector/AGENT-PROMPT.md` / 安装 `connector/AGENT-INSTALL.md`
 
@@ -35,6 +35,19 @@
 
 三道信任边界、九类退出码（`internal/contract/errors.json`，`class↔exit` 1:1）与响应信封（`schema_version="1"`）是三端共享的冻结契约，变更须走 CR 并同步 CLI / 网关 / executor / Connector 四处（`make contract-check` 强制校验）。
 
+## 安装与升级
+
+| 渠道 | 安装 | 升级 |
+|---|---|---|
+| **Homebrew（macOS / Linuxbrew 首选）** | `brew install lifengGoogle/tap/argus-cli` | `brew upgrade lifengGoogle/tap/argus-cli` |
+| 一键脚本（Linux / CI / 容器） | `curl -fsSL https://raw.githubusercontent.com/lifengGoogle/argus-cli/main/scripts/install.sh \| bash` | 重跑脚本 |
+| go install（有 Go 工具链） | `go install github.com/lifengGoogle/argus-cli/cmd/argus-cli@latest` | 重跑命令 |
+| 手动下载 | [GitHub Releases](https://github.com/lifengGoogle/argus-cli/releases)（含 `checksums.txt`） | 下载新版本替换 |
+
+- `argus-cli update`：自更新命令。感知安装方式——brew / `go install` 托管安装只提示对应升级命令；脚本/手动安装走「下载 + sha256 强校验 + 原子替换（旧版保留为 `.old`）」；`--check` 仅检查。`ARGUS_DISABLE_SELF_UPDATE=1` 可禁用，`ARGUS_UPDATE_API_BASE` 可指向内网镜像。
+- 服务端组件（`argus-gateway` / `argus-executor`）不进 brew：每次发版随 Release 附 `argus-server_<ver>_linux_<arch>.tar.gz`（含 systemd unit 与 RUNBOOK），按 `deploy/RUNBOOK.md` 部署。
+- 发版流程：`git tag vX.Y.Z && git push --tags`，然后 `GITHUB_TOKEN=... make release`（GoReleaser 自动出四平台产物 + checksums + 更新 Homebrew Cask）；`make release-snapshot` 可本地预演。
+
 ## 快速开始
 
 ```bash
@@ -62,6 +75,7 @@ make build                                  # 编译 bin/argus-cli、bin/argus-g
 | `make e2e` | 真三端二进制端到端验收（含 L5 安全 / L7 混沌 / 真 mTLS） |
 | `make bench` | 文本扫描吞吐与字节预算前置拒绝基准 |
 | `make fixtures` | 重新生成 `testdata/logs` 测试夹具 |
+| `make release-snapshot` | 本地 GoReleaser 快照预演（产物在 `dist/`，不发布） |
 
 ## 目录职责
 
