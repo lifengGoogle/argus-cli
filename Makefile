@@ -12,7 +12,7 @@ LDFLAGS := -s -w \
 	-X $(PKGVER).BuildCommit=$(COMMIT) \
 	-X $(PKGVER).BuildDate=$(DATE)
 
-.PHONY: build test contract-check lint e2e bench fixtures release-snapshot clean
+.PHONY: build test contract-check lint e2e bench fixtures release-snapshot release clean
 
 build:
 	$(GO) build -ldflags '$(LDFLAGS)' -o $(BIN)/argus-cli ./cmd/argus-cli
@@ -52,6 +52,10 @@ bench:
 # 本地快照发布验证（不发布）：产物在 dist/，用于发版前核对构建矩阵与命名
 release-snapshot:
 	goreleaser release --snapshot --clean
+
+# 正式发版：先 git tag vX.Y.Z && git push --tags，再 GITHUB_TOKEN=... make release
+release:
+	goreleaser release --clean
 
 clean:
 	rm -rf $(BIN) dist
