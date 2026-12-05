@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"argus/internal/cli/credential"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/credential"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 const (

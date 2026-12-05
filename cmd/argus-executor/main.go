@@ -12,11 +12,11 @@ import (
 	"syscall"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/executor"
-	"argus/internal/executor/adapter/textlog"
-	"argus/internal/executor/server"
-	"argus/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor"
+	"github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/executor/server"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
 )
 
 func main() {

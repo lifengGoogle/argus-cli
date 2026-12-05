@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/gateway/audit"
-	"argus/internal/gateway/authn"
-	"argus/internal/gateway/metrics"
-	"argus/internal/gateway/policy"
-	"argus/internal/gateway/redact"
-	"argus/internal/gateway/registry"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/audit"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/authn"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/metrics"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/redact"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/registry"
 )
 
 // TestSLO_GatewayOverheadP99Under50ms §6.3 SLO 实测：网关自身附加延迟 P99 <= 50ms（不含下游）。

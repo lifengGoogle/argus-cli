@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"argus/internal/cli"
+	"github.com/lifengGoogle/argus-cli/internal/cli"
 )
 
 // 退出码单点出口（§4.3：internal/** 禁止 os.Exit）。

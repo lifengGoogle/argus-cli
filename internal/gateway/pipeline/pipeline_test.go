@@ -17,15 +17,15 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/gateway/audit"
-	"argus/internal/gateway/authn"
-	"argus/internal/gateway/metrics"
-	"argus/internal/gateway/policy"
-	"argus/internal/gateway/redact"
-	"argus/internal/gateway/registry"
-	exserver "argus/internal/executor/server"
-	exadapt "argus/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/audit"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/authn"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/metrics"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/redact"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/registry"
+	exserver "github.com/lifengGoogle/argus-cli/internal/executor/server"
+	exadapt "github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
 )
 
 const (

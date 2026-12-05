@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/executor/adapter/textlog"
-	"argus/internal/executor/source"
-	"argus/internal/executor/source/ssh"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source/ssh"
 )
 
 func writeClientKey(t *testing.T, dir string) string {

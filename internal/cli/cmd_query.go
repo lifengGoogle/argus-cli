@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 const defaultQueryTool = "argus.query"

@@ -12,10 +12,10 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"argus/internal/executor/safepath"
-	"argus/internal/executor/source"
-	"argus/internal/executor/source/local"
-	"argus/internal/executor/source/ssh"
+	"github.com/lifengGoogle/argus-cli/internal/executor/safepath"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source/local"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source/ssh"
 )
 
 // DefaultMaxLineBytes 是单行长度上限（超出按 1 条格式错误计，AC-11）。

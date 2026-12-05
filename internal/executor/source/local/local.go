@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"argus/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
 )
 
 // Source 是本机文件接入。

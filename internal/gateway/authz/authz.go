@@ -5,7 +5,7 @@ package authz
 import (
 	"time"
 
-	"argus/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
 )
 
 // UserDevices 把委托用户的设备范围解析为设备集合。

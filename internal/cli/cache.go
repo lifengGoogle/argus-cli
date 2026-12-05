@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"argus/internal/cli/transport"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/transport"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // toolsCacheTTL 是本地工具契约缓存有效期（ADR-12 / AC-17）。

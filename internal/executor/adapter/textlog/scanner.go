@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/executor/safepath"
-	"argus/internal/executor/source"
-	"argus/internal/executor/source/local"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor/safepath"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source/local"
 )
 
 // 哨兵错误：server 层按 §3.3 映射 HTTP 状态码。

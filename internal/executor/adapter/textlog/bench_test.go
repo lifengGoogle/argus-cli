@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // BenchmarkTextlogScan L6 性能基准：10 万行（~10MB）顺序流式扫描 + 纯子串匹配吞吐。

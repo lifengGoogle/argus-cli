@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"argus/internal/cli/credential"
-	"argus/internal/cli/render"
-	"argus/internal/cli/transport"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/credential"
+	"github.com/lifengGoogle/argus-cli/internal/cli/render"
+	"github.com/lifengGoogle/argus-cli/internal/cli/transport"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // globalOpts 是所有子命令共享的全局选项（§3.1）。

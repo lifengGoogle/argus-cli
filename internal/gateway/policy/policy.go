@@ -11,7 +11,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 var deviceRe = regexp.MustCompile(contract.DeviceNamePattern)

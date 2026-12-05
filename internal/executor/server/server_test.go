@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"argus/internal/contract"
-	"argus/internal/executor/adapter/textlog"
-	"argus/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
 )
 
 func newTestServer(workers int) *Server {

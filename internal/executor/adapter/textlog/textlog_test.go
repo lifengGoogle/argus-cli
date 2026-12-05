@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 const fixtureBase = "../../../../testdata/logs"

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
 )
 
 func testGroups() map[string][]string {

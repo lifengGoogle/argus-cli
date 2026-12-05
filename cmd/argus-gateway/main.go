@@ -16,14 +16,14 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"argus/internal/contract"
-	"argus/internal/gateway/audit"
-	"argus/internal/gateway/authn"
-	"argus/internal/gateway/metrics"
-	"argus/internal/gateway/pipeline"
-	"argus/internal/gateway/policy"
-	"argus/internal/gateway/redact"
-	"argus/internal/gateway/registry"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/audit"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/authn"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/metrics"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/pipeline"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/redact"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/registry"
 )
 
 func main() {

@@ -19,15 +19,15 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"argus/internal/contract"
-	"argus/internal/gateway/audit"
-	"argus/internal/gateway/authn"
-	"argus/internal/gateway/authz"
-	"argus/internal/gateway/guardrail"
-	"argus/internal/gateway/metrics"
-	"argus/internal/gateway/policy"
-	"argus/internal/gateway/redact"
-	"argus/internal/gateway/registry"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/audit"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/authn"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/authz"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/guardrail"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/metrics"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/policy"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/redact"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/registry"
 )
 
 // Deps 是管线的全部依赖（可注入测试替身）。

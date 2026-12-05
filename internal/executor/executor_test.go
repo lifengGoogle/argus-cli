@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"argus/internal/contract"
-	"argus/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
 )
 
 func writeCfg(t *testing.T, content string) string {

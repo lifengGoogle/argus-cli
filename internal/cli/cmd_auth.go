@@ -4,9 +4,9 @@ import (
 	"flag"
 	"io"
 
-	"argus/internal/cli/credential"
-	"argus/internal/cli/render"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/credential"
+	"github.com/lifengGoogle/argus-cli/internal/cli/render"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 func (a *App) runAuth(g globalOpts, argv []string) int {

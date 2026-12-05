@@ -114,7 +114,7 @@ func TestDirection(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, line := range strings.Split(string(src), "\n") {
-			if strings.Contains(line, "argus/internal") {
+			if strings.Contains(line, "github.com/lifengGoogle/argus-cli/internal") {
 				t.Errorf("%s: contract 禁止依赖 internal 包: %s", e.Name(), line)
 			}
 		}

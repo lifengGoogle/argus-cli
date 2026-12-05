@@ -30,7 +30,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"argus/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
 )
 
 // Options 是单台 ssh 设备的接入参数（全部来自已校验配置表）。

@@ -10,7 +10,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // Registry 是已校验的工具注册表。

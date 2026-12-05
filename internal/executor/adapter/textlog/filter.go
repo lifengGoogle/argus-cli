@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // Filter 是解析后行的匹配条件（字段级等值 + 纯子串，ADR-7）。

@@ -1,4 +1,4 @@
-module argus
+module github.com/lifengGoogle/argus-cli
 
 go 1.22
 

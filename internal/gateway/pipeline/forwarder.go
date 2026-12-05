@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/gateway/registry"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/gateway/registry"
 )
 
 // Forwarder 是生产用转发器：按配置构建 mTLS（或开发态明文）HTTP 客户端。

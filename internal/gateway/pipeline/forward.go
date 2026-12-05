@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"time"
 
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // forwarder 负责网关 → executor 的 mTLS 调用（T3.6）。测试可注入 fake。

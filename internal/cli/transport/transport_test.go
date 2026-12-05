@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"argus/internal/cli/credential"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/credential"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 // TestInvoke_RetryOnlyExit6AndMaxOnce T1.3 DoD：仅 exit 6 重试且最多 1 次；幂等键跨重试不变。

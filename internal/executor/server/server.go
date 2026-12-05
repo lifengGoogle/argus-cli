@@ -16,9 +16,9 @@ import (
 	"sync"
 	"time"
 
-	"argus/internal/contract"
-	"argus/internal/executor/adapter/textlog"
-	"argus/internal/executor/source"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/executor/adapter/textlog"
+	"github.com/lifengGoogle/argus-cli/internal/executor/source"
 )
 
 // maxBodyBytes 是请求体上限（参数集很小，256KB 足够）。

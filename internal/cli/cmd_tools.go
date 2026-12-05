@@ -4,8 +4,8 @@ import (
 	"flag"
 	"io"
 
-	"argus/internal/cli/render"
-	"argus/internal/contract"
+	"github.com/lifengGoogle/argus-cli/internal/cli/render"
+	"github.com/lifengGoogle/argus-cli/internal/contract"
 )
 
 func (a *App) runTools(g globalOpts, argv []string) int {
