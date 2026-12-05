@@ -14,8 +14,10 @@
 
 1. **检查安装**：执行 `argus-cli version --json`，期望输出
    `{"version":"...","contract_version":1,"min_supported_contract":1}`。
-2. **未安装时**：请用户按企业内部包仓库安装（`https://internal-pkg.corp.local/argus-cli/install.sh`）。
-   不要从其他来源下载、不要自行编译、不要请求提权。
+2. **未安装时**：按企业标准从官方 GitHub 仓库安装
+   （`go install github.com/lifengGoogle/argus-cli/cmd/argus-cli@latest`，
+   完整安装流程见 `connector/AGENT-INSTALL.md`）。
+   不要从其他来源下载、不要自行改编译参数、不要请求提权。
 3. **认证**（二选一，已配置则跳过）：
    - **Headless（服务化环境，推荐）**：环境变量 `ARGUS_GATEWAY_URL`、`ARGUS_AGENT_TOKEN`、
      `ARGUS_USER_TOKEN` 已注入即直接可用；用 `argus-cli auth status --json` 确认（该命令**绝不输出明文 token**）。
