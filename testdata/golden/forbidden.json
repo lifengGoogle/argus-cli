@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "ok": false,
+  "trace_id": "tr_01GOLDEN0004FORBID",
+  "tool": "argus.query",
+  "data": null,
+  "meta": null,
+  "error": {
+    "code": "DEVICE_NOT_AUTHORIZED",
+    "class": "forbidden",
+    "exit_code": 5,
+    "message": "无权查询目标设备",
+    "errors": [
+      {
+        "field": "device",
+        "code": "DEVICE_NOT_AUTHORIZED",
+        "constraint": { "authorized_groups": ["edge-east"] },
+        "actual": { "device": "dev-core-01" }
+      }
+    ],
+    "retry_after_ms": null
+  }
+}

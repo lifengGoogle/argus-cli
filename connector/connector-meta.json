@@ -1,0 +1,10 @@
+{
+  "id": "enterprise-argus",
+  "name": "设备日志只读查询",
+  "version": "0.1.0",
+  "type": "cli",
+  "description": "通过受治理访问网关安全只读查询已授权设备的日志（零后端凭据、四元组鉴权、全量审计）",
+  "icon": "icon.svg",
+  "skill": "SKILL.md",
+  "cli": "cli.json"
+}

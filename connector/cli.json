@@ -1,0 +1,28 @@
+{
+  "binary": "argus-cli",
+  "versionCheck": {
+    "command": ["argus-cli", "version", "--json"],
+    "minVersion": "0.1.0"
+  },
+  "install": {
+    "darwin": "curl -fsSL https://internal-pkg.corp.local/argus-cli/install.sh | sh",
+    "linux": "curl -fsSL https://internal-pkg.corp.local/argus-cli/install.sh | sh"
+  },
+  "auth": {
+    "statusCommand": ["argus-cli", "auth", "status", "--json"],
+    "loginCommand": ["argus-cli", "auth", "login", "--gateway", "${ARGUS_GATEWAY_URL}"],
+    "refreshCommand": ["argus-cli", "auth", "refresh"],
+    "logoutCommand": ["argus-cli", "auth", "logout"]
+  },
+  "headless": {
+    "env": [
+      "ARGUS_GATEWAY_URL",
+      "ARGUS_AGENT_TOKEN",
+      "ARGUS_USER_TOKEN",
+      "ARGUS_CLIENT_CERT",
+      "ARGUS_CLIENT_KEY",
+      "ARGUS_CA_FILE"
+    ],
+    "loginIdempotentNoop": true
+  }
+}

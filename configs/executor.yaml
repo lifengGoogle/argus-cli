@@ -1,0 +1,45 @@
+# argus-executor 配置（T2.1 + 二期 ADR-14）。凭据（如有）仅存本机 0600，绝不进入 Agent 上下文。
+listen: "127.0.0.1:9443"
+base_dir: "."                  # 相对 CWD；生产环境为 /var/log/devices
+devices:                       # ADR-8/ADR-14：查表映射，禁止拼接；字符串简写 = local
+  dev-east-01: "日志/l.log"
+  dev-east-02: "日志/l.log"
+  dev-east-03: "日志/l.log"
+  # ---- 二期：结构化 local 显式写法 ----
+  # dev-east-04:
+  #   access: local
+  #   path: "日志/l.log"
+  # ---- 二期：ssh 免部署接入（直连）----
+  # dev-edge-07:
+  #   access: ssh
+  #   host: "10.20.1.37"         # IP 或 DNS；字符集白名单
+  #   port: 22
+  #   user: "argus-cli-ro"       # 远端只读账号（ACL 只读，允许 exec）
+  #   root: "/var/log/app"       # 远端允许根（绝对路径，无 ..）
+  #   path: "app.log"            # 相对 root
+  #   identity_file: "/etc/argus-cli/ssh/id_ed25519_dev-edge-07"   # 0600，每台独立密钥
+  #   host_key_sha256: "SHA256:8f3c...="   # 必填：ssh-keygen -lf 抄录，绝不自动信任
+  #   max_conns: 2               # 所有设备之和 ≤ workers
+  #   trust_remote_mtime: true   # 远端时钟不可信（漂移 >5min）时改 false
+  # ---- 二期：经 1 层跳板（direct 模式；跳板独立密钥+指纹，见 RUNBOOK「跳板账号加固」）----
+  # dev-core-11:
+  #   access: ssh
+  #   host: "10.20.1.51"
+  #   user: "argus-cli-ro"
+  #   root: "/var/log/app"
+  #   path: "app.log"
+  #   identity_file: "/etc/argus-cli/ssh/id_ed25519_dev-core-11"
+  #   host_key_sha256: "SHA256:9d4e...="
+  #   via:
+  #     mode: direct             # bastion-api 待堡垒机协议（Q-5a）提供后启用
+  #     host: "10.20.0.10"
+  #     user: "jump-argus-cli"
+  #     identity_file: "/etc/argus-cli/ssh/id_ed25519_bastion-a"  # 必须与目标机不同文件
+  #     host_key_sha256: "SHA256:AAA...="
+  #     max_conns: 4             # 该跳板下所有设备共享的聚合配额（ADR-19）
+workers: 4                     # 有界并发池，必须 >= gateway.max_inflight_total
+max_line_bytes: 1048576        # 单行 1MB 上限
+tls_cert: ""                   # 留空 = 纯 HTTP，仅限本地开发；生产必填（边界 2）
+tls_key: ""
+tls_client_ca: ""
+tls_client_cn: "argus-gateway"

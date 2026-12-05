@@ -1,0 +1,64 @@
+2026-12-01T08:00:01.102+08:00 INFO dev-east-01 systemd started device-telemetry.service pid=1420
+2026-12-01T08:05:12.418+08:00 DEBUG dev-east-01 ntp-sync clock offset=+0.0012s stratum=2 peer=10.20.0.10
+2026-12-01T08:15:30.005+08:00 INFO dev-east-02 eth0-driver link up speed=10000Mb/s duplex=full
+2026-12-01T09:12:44.891+08:00 WARN dev-east-01 temp-sensor inlet temperature=68.5C threshold=65.0C fan_rpm=4200
+2026-12-01T09:40:19.332+08:00 INFO dev-east-03 bgp-daemon neighbor=10.20.1.1 state=Established prefixes=128
+2026-12-01T10:22:05.774+08:00 ERROR dev-east-01 eth0-driver rx crc error count=42 interface=eth0
+2026-12-01T11:05:51.209+08:00 INFO dev-core-01 systemd reload config completed version=4.2.1
+2026-12-01T12:30:00.011+08:00 INFO dev-east-02 disk-mon smart health=PASSED wear_level=12% path=/dev/nvme0n1
+2026-12-01T14:18:27.640+08:00 WARN dev-east-03 power-ctl psu-2 voltage drop measured=11.1V nominal=12.0V
+2026-12-01T15:45:10.503+08:00 ERROR dev-east-02 auth-sshd failed login user=ops_admin src=10.20.8.45 reason=invalid_password password=ChangeMe123!
+2026-12-01T16:02:39.882+08:00 INFO dev-east-01 fw-agent heartbeat ok uptime=86420s cpu=14% mem=41%
+2026-12-01T18:20:11.095+08:00 WARN dev-core-01 bgp-daemon route flap detected prefix=172.16.40.0/24 count=3
+2026-12-01T21:10:04.321+08:00 INFO dev-east-03 ntp-sync synchronized peer=10.20.0.10 jitter=0.0004s
+2026-12-01T23:55:48.712+08:00 DEBUG dev-east-01 kernel netdev watchdog check ok queue=0
+2026-12-02T01:12:09.144+08:00 INFO dev-east-01 disk-mon logrotate archived /var/log/devices/2026-11-30.gz size=18MB
+2026-12-02T03:40:22.608+08:00 WARN dev-east-02 disk-mon partition /var/log usage=82% threshold=80%
+2026-12-02T05:18:55.901+08:00 INFO dev-east-03 fw-agent firmware checksum verified sha256=8a9f21c0e4b7
+2026-12-02T07:30:14.225+08:00 DEBUG dev-east-02 eth0-driver tx_packets=9841200 rx_packets=9710342 drops=0
+2026-12-02T08:45:33.487+08:00 INFO dev-east-01 auth-sshd session opened user=zhangsan src=10.20.2.18 method=publickey
+2026-12-02T09:11:02.719+08:00 WARN dev-east-01 eth0-driver packet loss rate=1.8% window=60s interface=eth0
+2026-12-02T09:11:45.302+08:00 ERROR dev-east-01 eth0-driver link down interface=eth0 carrier=0
+2026-12-02T09:11:46.015+08:00 ERROR dev-east-01 bgp-daemon neighbor=10.20.1.1 state=Idle reason=interface_down
+2026-12-02T09:12:10.440+08:00 INFO dev-east-01 eth0-driver link up interface=eth0 speed=10000Mb/s
+2026-12-02T09:12:18.902+08:00 INFO dev-east-01 bgp-daemon neighbor=10.20.1.1 state=Established hold_time=90s
+2026-12-02T10:05:27.118+08:00 INFO dev-core-01 auth-sshd audit operator=lisi phone=13987654321 idcard=110101199001011234 action=inspect
+2026-12-02T11:30:41.556+08:00 WARN dev-east-03 temp-sensor cpu_pkg temperature=74.2C threshold=70.0C
+2026-12-02T13:14:08.673+08:00 ERROR dev-east-02 fw-agent config sync failed endpoint=https://cfg.corp.local status=502 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.fake.sig
+2026-12-02T14:22:50.209+08:00 INFO dev-east-02 fw-agent config sync retry succeeded revision=904
+2026-12-02T16:40:19.834+08:00 DEBUG dev-east-03 ntp-sync poll interval=64s offset=-0.0007s
+2026-12-02T18:55:03.411+08:00 WARN dev-east-01 power-ctl psu-1 fan speed degraded rpm=1800 min_rpm=2200
+2026-12-02T20:10:29.745+08:00 ERROR dev-core-01 disk-mon io timeout dev=/dev/sda cmd=READ latency=5120ms
+2026-12-02T22:00:01.008+08:00 INFO dev-east-01 systemd daily healthcheck passed errors=0 warnings=2
+2026-12-03T00:05:12.310+08:00 INFO dev-east-01 ntp-sync clock synchronized offset=+0.0003s peer=10.20.0.10
+2026-12-03T01:20:44.519+08:00 DEBUG dev-east-02 fw-agent metrics pushed series=64 duration=18ms
+2026-12-03T02:35:19.042+08:00 INFO dev-east-03 disk-mon usage=54% inodes=19% mount=/var/log
+2026-12-03T04:12:08.776+08:00 WARN dev-east-02 temp-sensor inlet temperature=66.1C threshold=65.0C
+2026-12-03T06:00:00.120+08:00 INFO dev-east-01 systemd scheduled diagnostics started job=diag-20261203
+2026-12-03T06:01:15.488+08:00 INFO dev-east-01 systemd scheduled diagnostics finished status=ok elapsed=75s
+2026-12-03T07:45:23.904+08:00 DEBUG dev-east-01 eth0-driver sfp optical rx_power=-4.2dBm tx_power=-2.1dBm
+2026-12-03T08:15:10.221+08:00 INFO dev-east-02 auth-sshd session opened user=wangwu src=10.20.2.31 method=publickey
+2026-12-03T08:30:42.615+08:00 WARN dev-east-01 eth0-driver rx buffer near full utilization=87% interface=eth0
+2026-12-03T09:02:11.093+08:00 INFO dev-east-03 bgp-daemon keepalive ok neighbor=10.20.1.1 rtt=1.4ms
+2026-12-03T09:18:54.337+08:00 ERROR dev-east-01 fw-agent webhook push rejected status=401 token=tok_live_99a8b7c6d5e4f3a2b1
+2026-12-03T09:25:06.812+08:00 WARN dev-east-03 power-ctl psu-2 temperature=71.0C threshold=70.0C
+2026-12-03T09:42:30.159+08:00 INFO dev-core-01 bgp-daemon peer=10.20.0.2 prefix_count=512 state=Established
+2026-12-03T10:00:01.004+08:00 INFO dev-east-01 fw-agent heartbeat ok uptime=248400s cpu=18% mem=44%
+2026-12-03T10:12:18.445+08:00 WARN dev-east-01 eth0-driver link instability detected flap_count=2 window=30s
+2026-12-03T10:15:22.104+08:00 ERROR dev-east-01 eth0-driver link flap detected, interface=eth0 operator phone=13812345678
+2026-12-03T10:15:23.008+08:00 ERROR dev-east-01 bgp-daemon neighbor=10.20.1.1 hold timer expired state=Active
+2026-12-03T10:15:25.712+08:00 WARN dev-east-01 kernel netlink carrier lost on eth0 switching to backup eth1
+2026-12-03T10:15:26.930+08:00 INFO dev-east-01 eth1-driver backup link active speed=10000Mb/s peer=sw-east-02
+2026-12-03T10:16:04.219+08:00 INFO dev-east-01 bgp-daemon neighbor=10.20.1.2 state=Established failover=true
+2026-12-03T10:18:40.662+08:00 ERROR dev-east-02 disk-mon write error sector=8841209 dev=/dev/nvme0n1 errno=EIO
+2026-12-03T10:19:02.115+08:00 FATAL dev-east-02 power-ctl dual psu failure detected psu-1=FAULT psu-2=OFFLINE initiating graceful shutdown
+2026-12-03T10:21:33.504+08:00 INFO dev-east-03 fw-agent backup upload started key=AKIAIOSFODNN7EXAMPLE bucket=corp-dev-logs
+2026-12-03T10:22:10.889+08:00 INFO dev-east-03 fw-agent backup upload completed bytes=4194304 duration=37s
+2026-12-03T10:30:00.017+08:00 DEBUG dev-east-01 temp-sensor inlet=58.2C outlet=63.4C fan_rpm=3600
+2026-12-03T10:45:19.723+08:00 WARN dev-east-01 auth-sshd repeated failed login attempts count=5 src=10.20.9.104 secret=s3cr3t_val_001
+2026-12-03T11:00:05.331+08:00 INFO dev-east-01 eth0-driver link recovered interface=eth0 rx_errors=0
+2026-12-03T11:05:12.908+08:00 INFO dev-east-01 bgp-daemon primary path restored neighbor=10.20.1.1 state=Established
+2026-12-03T11:20:48.112+08:00 ERROR dev-core-01 auth-sshd unauthorized sudo attempt user=temp_ops cmd=/bin/cat /etc/shadow
+2026-12-03T11:35:00.640+08:00 INFO dev-east-03 systemd service health ok active_units=42 failed_units=0
+2026-12-03T11:50:27.492+08:00 DEBUG dev-east-01 ntp-sync clock offset=+0.0001s stratum=2
+2026-12-03T12:00:00.003+08:00 INFO dev-east-01 fw-agent heartbeat ok uptime=255600s cpu=15% mem=43%

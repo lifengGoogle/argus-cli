@@ -1,0 +1,22 @@
+# 四元组授权策略（§3.5）。default_decision 必须 deny，加载器强制校验。
+default_decision: "deny"
+
+device_groups:
+  edge-east: ["dev-east-01", "dev-east-02", "dev-east-03"]
+  core-prod: ["dev-core-01"]
+
+agent_policies:
+  - agent_id: "wb-ops-agent-01"
+    rate_limit:
+      qps: 5
+      burst: 10
+      max_concurrency: 3
+    grants:
+      - tool: "argus.query"
+        device_groups: ["edge-east"]
+        time_windows:
+          - weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri"]
+            start: "00:00"
+            end: "23:59"
+            timezone: "Asia/Shanghai"
+            valid_until: "2027-01-01T00:00:00+08:00"

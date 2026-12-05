@@ -1,0 +1,34 @@
+# 网关进程部署参数（评审 A1/A2/P0-10 的落点）+ M3 运行配置。
+gateway:
+  contract_version: 1
+  instances: 2                        # 部署时显式给出，不做自动均分假设
+  max_inflight_total: 4               # 集群总并发，必须 <= executor max_workers
+  max_inflight_per_instance: 2
+  timeout_ms: 10000
+  timeout_reserve_ms: 100
+  listen: "127.0.0.1:8080"
+  instance_id: "gw-01"
+  tools_file: "configs/tools.yaml"
+  policies_file: "configs/policies.yaml"
+  redaction_file: "configs/redaction.yaml"
+  agents_file: "configs/agents.yaml"
+  user_devices_file: "configs/user-devices.yaml"
+  audit_dir: "var/audit"              # 审计 JSONL 目录（按实例分文件，哈希链独立）
+  audit:
+    fail_closed: true
+    disk_watermark_warn: 0.80
+    disk_watermark_reject: 0.95
+    hash_anchor_interval_sec: 60      # head hash 外发间隔（ADR-9）
+  jwt:
+    shared_secret: "dev-only-secret"  # 仅限开发；生产改用 public_key_file 或 jwks_url
+    public_key_file: ""
+    jwks_url: ""
+  executor:
+    ca_file: ""
+    cert_file: ""
+    key_file: ""
+    allow_insecure: true              # 仅限本地开发；生产必须 false 且配置 CA
+  breaker:
+    fail_threshold: 5
+    cooldown_ms: 30000
+    max_probes: 2

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "ok": true,
+  "trace_id": "tr_01GOLDEN000SUCCESS",
+  "tool": "argus.query",
+  "data": {
+    "device": ["dev-east-01"],
+    "items": [
+      {
+        "ts": "2026-12-03T10:15:22.104+08:00",
+        "level": "ERROR",
+        "device": "dev-east-01",
+        "source": "eth0-driver",
+        "message": "link flap detected, interface=eth0 operator phone=138****5678",
+        "line_no": 53
+      }
+    ]
+  },
+  "meta": {
+    "count": 1,
+    "limit": 100,
+    "order": "asc",
+    "truncated": false,
+    "truncated_side": "",
+    "next_cursor": "",
+    "scanned_lines": 64,
+    "scanned_bytes": 12288,
+    "parse_errors": 0,
+    "data_freshness_ts": "2026-12-03T12:00:00.003+08:00",
+    "redaction": { "hits": 1, "rules": ["cn-mobile"] },
+    "latency_ms": 142,
+    "upstream_ms": 118,
+    "gateway_ms": 24
+  },
+  "error": null
+}

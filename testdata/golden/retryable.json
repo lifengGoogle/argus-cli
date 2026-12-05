@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "ok": false,
+  "trace_id": "tr_01GOLDEN0005RETRYB",
+  "tool": "argus.query",
+  "data": null,
+  "meta": null,
+  "error": {
+    "code": "RATE_LIMITED",
+    "class": "retryable",
+    "exit_code": 6,
+    "message": "调用频率超限，请稍后重试",
+    "errors": [],
+    "retry_after_ms": 2000
+  }
+}

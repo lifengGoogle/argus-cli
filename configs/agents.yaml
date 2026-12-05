@@ -1,0 +1,6 @@
+# Agent 实例凭据表（仅存 SHA-256 哈希，P0-3：明文 token 永不落盘）。
+# 注册：sha256 -s <token> 或 contract.TokenSHA256()；轮换支持双哈希并行期。
+agents:
+  - agent_id: "wb-ops-agent-01"
+    token_sha256: "05a63818f1bda851ceee12501cd00aeb7b02d0d4a5495895e587ac97d625d6b1" # 本地开发 token（仅为 SHA-256 哈希，明文由运维保管）
+    suspended: false

@@ -1,0 +1,11 @@
+2026-12-03T10:15:23.008+08:00 ERROR dev-east-01 bgp-daemon neighbor=10.20.1.1 hold timer expired state=Active
+2026-12-03T10:15:25.712+08:00 WARN dev-east-01 kernel netlink carrier lost on eth0 switching to backup eth1
+2026-12-03T10:15:26.930+08:00 INFO dev-east-01 eth1-driver backup link active speed=10000Mb/s peer=sw-east-02
+2026-12-03T10:16:04.219+08:00 INFO dev-east-01 bgp-daemon neighbor=10.20.1.2 state=Established failover=true
+2026-12-03T10:18:40.662+08:00 ERROR dev-east-02 disk-mon write error sector=8841209 dev=/dev/nvme0n1 errno=EIO
+2026-12-03T10:19:02.115+08:00 FATAL dev-east-02 power-ctl dual psu failure detected psu-1=FAULT psu-2=OFFLINE initiating graceful shutdown
+2026-12-03T10:21:33.504+08:00 INFO dev-east-03 fw-agent backup upload started key=AKIAIOSFODNN7EXAMPLE bucket=corp-dev-logs
+2026-12-03T10:22:10.889+08:00 INFO dev-east-03 fw-agent backup upload completed bytes=4194304 duration=37s
+2026-12-03T10:30:00.017+08:00 DEBUG dev-east-01 temp-sensor inlet=58.2C outlet=63.4C fan_rpm=3600
+2026-12-03T10:45:19.723+08:00 WARN dev-east-01 auth-sshd repeated failed login attempts count=5 src=10.20.9.104 secret=s3cr3t_val_001
+2026-12-03T11:00:05.331+08:00 INFO dev-east-01 eth0-driver link recovered interface=eth0 rx_errors=0

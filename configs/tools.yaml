@@ -1,0 +1,47 @@
+# 工具契约注册表（§3.5）。新增工具仅改此文件 + policies.yaml，禁止改网关核心代码。
+tools:
+  - name: "argus.query"
+    version: "1.0"
+    description: "按设备、时间窗口和日志级别只读查询设备日志"
+    risk_level: "L1"
+    enabled: true
+    backend:
+      system: "device-log-srv-01"          # 仅审计/指标标签，无地址语义
+      executor_endpoint: "https://10.20.1.15:9443/internal/v1/execute"
+      required_backend_perm: "argus-cli:read"
+    limits:
+      timeout_ms: 10000
+      max_time_range_hours: 24
+      max_limit: 1000
+      default_limit: 100
+      max_scan_bytes: 536870912            # 512MB 字节预算，超限前置拒绝 QUERY_TOO_BROAD（ADR-11）
+      max_lines: 2000000
+      max_parse_error_ratio: 0.10
+    params_schema:
+      device:
+        type: "string_set"
+        required: true
+        max_items: 10
+        pattern: "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$"
+      start: { type: "rfc3339", required: true }
+      end:   { type: "rfc3339", required: true }
+      level:
+        type: "enum_set"
+        required: false
+        values: ["DEBUG", "INFO", "WARN", "ERROR", "FATAL"]
+      min_level:
+        type: "enum"
+        required: false
+        values: ["DEBUG", "INFO", "WARN", "ERROR", "FATAL"]
+      keyword:  { type: "plain_text_set", required: false, max_items: 5, max_len: 128 }
+      keyword_scope: { type: "enum", required: false, values: ["message", "line"], default: "message" }
+      exclude:  { type: "plain_text_set", required: false, max_items: 5, max_len: 128 }
+      source:
+        type: "string_set"
+        required: false
+        max_items: 5
+        pattern: "^[a-z0-9][a-z0-9-]{0,31}$"
+      limit: { type: "int", required: false, min: 1, max: 1000, default: "100" }
+      order: { type: "enum", required: false, values: ["asc", "desc"], default: "asc" }
+      cursor: { type: "opaque", required: false, max_len: 512 }
+    redaction_profile: "default-log"

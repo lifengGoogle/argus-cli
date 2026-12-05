@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "ok": false,
+  "trace_id": "tr_01GOLDEN0006NOTFND",
+  "tool": "argus-cli.unknown",
+  "data": null,
+  "meta": null,
+  "error": {
+    "code": "TOOL_NOT_FOUND",
+    "class": "not_found",
+    "exit_code": 7,
+    "message": "请求的工具不可用",
+    "errors": [],
+    "retry_after_ms": null
+  }
+}

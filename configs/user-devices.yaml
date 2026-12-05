@@ -1,0 +1,7 @@
+# 委托用户设备范围本地快照（PRE-4 过渡降级：JWT 无 device_groups 声明时的兜底映射）。
+# 生产由定时任务从 CMDB/IAM 同步生成；用户身份仍以验签 JWT 的 sub 为准。
+users:
+  zhangsan:
+    - "edge-east"
+  lisi:
+    - "core-prod"

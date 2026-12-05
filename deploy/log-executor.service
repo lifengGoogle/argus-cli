@@ -1,0 +1,34 @@
+# 日志服务器侧受控执行代理 systemd unit（边界 3：OS 级资源硬隔离）
+# 前置：useradd --system --shell /usr/sbin/nologin --no-create-home devicelog-ro
+# 注意：按评审修订删除与 IOSchedulingClass=idle 冲突的 IOWeight（IMPLEMENTATION-PLAN §8.3）
+[Unit]
+Description=Enterprise Agent CLI Log Executor (Read-Only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=devicelog-ro
+Group=devicelog-ro
+ExecStart=/usr/local/bin/log-executor -config /etc/devicelog/executor.yaml
+Restart=on-failure
+RestartSec=3s
+
+# 文件系统与权限最小化
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ReadOnlyPaths=/var/log/devices /etc/devicelog
+
+# cgroups v2 资源硬上限（确保对日志服务器额外 CPU <= 15%、总负载 <= 20%）
+CPUQuota=15%
+MemoryMax=256M
+Nice=19
+IOSchedulingClass=idle
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

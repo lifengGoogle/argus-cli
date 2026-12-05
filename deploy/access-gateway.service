@@ -1,0 +1,27 @@
+# 受治理访问网关 systemd unit（无状态双实例部署，前端挂企业内网 LB）
+# 前置：useradd --system --shell /usr/sbin/nologin --no-create-home devicelog-gw
+[Unit]
+Description=Enterprise Agent CLI Access Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=devicelog-gw
+Group=devicelog-gw
+ExecStart=/usr/local/bin/access-gateway -config /etc/devicelog/gateway.yaml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2s
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/etc/devicelog
+ReadWritePaths=/var/lib/devicelog/audit
+MemoryMax=512M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

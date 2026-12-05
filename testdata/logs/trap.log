@@ -1,0 +1,8 @@
+2026-12-03T06:00:00.000+08:00 INFO dev-east-01 metrics error counter cleared, previous ERROR count=3
+2026-12-03T06:01:00.000+08:00 INFO dev-east-01 metrics zero ERROR reported in last window
+2026-12-03T06:02:00.000+08:00 INFO dev-east-02 selftest error injection test completed successfully
+2026-12-03T06:03:00.000+08:00 INFO dev-error-metrics probe all checks passed
+2026-12-03T06:04:00.000+08:00 WARN dev-error-metrics probe latency elevated p99=210ms
+2026-12-03T06:05:00.000+08:00 ERROR dev-east-01 eth0-driver link down interface=eth0 carrier=0
+2026-12-03T06:05:01.000+08:00 ERROR dev-east-01 bgp-daemon neighbor=10.20.1.1 state=Idle reason=interface_down
+2026-12-03T06:06:00.000+08:00 FATAL dev-east-02 power-ctl dual psu failure detected psu-1=FAULT psu-2=OFFLINE

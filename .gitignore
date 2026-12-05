@@ -1,0 +1,4 @@
+bin/
+testdata/logs/big.log
+*.test
+var/

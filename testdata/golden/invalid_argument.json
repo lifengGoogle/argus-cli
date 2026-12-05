@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "ok": false,
+  "trace_id": "tr_01GOLDEN0002BROAD",
+  "tool": "argus.query",
+  "data": null,
+  "meta": null,
+  "error": {
+    "code": "QUERY_TOO_BROAD",
+    "class": "invalid_argument",
+    "exit_code": 2,
+    "message": "查询范围过大，超出扫描预算，请缩小时间窗口或增加过滤条件",
+    "errors": [
+      {
+        "field": "time_range",
+        "code": "QUERY_TOO_BROAD",
+        "constraint": { "max_scan_bytes": 536870912, "estimated_scan_bytes": 1073741824 },
+        "actual": { "start": "2026-12-02T00:00:00+08:00", "end": "2026-12-03T00:00:00+08:00" }
+      }
+    ],
+    "retry_after_ms": null
+  }
+}

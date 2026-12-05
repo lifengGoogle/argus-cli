@@ -1,0 +1,59 @@
+{
+  "schema_version": "1",
+  "exits": {
+    "0": "ok",
+    "1": "local_error",
+    "2": "invalid_argument",
+    "3": "timeout",
+    "4": "reauth_required",
+    "5": "forbidden",
+    "6": "retryable",
+    "7": "not_found",
+    "8": "needs_approval"
+  },
+  "codes": [
+    { "code": "NETWORK_UNREACHABLE", "class": "local_error", "exit_code": 1, "http_status": null, "message": "无法连接访问网关，请检查网络后重试" },
+    { "code": "TLS_HANDSHAKE_FAILED", "class": "local_error", "exit_code": 1, "http_status": null, "message": "与访问网关建立安全连接失败，请确认客户端证书有效" },
+    { "code": "CREDENTIAL_NOT_FOUND", "class": "local_error", "exit_code": 1, "http_status": null, "message": "本地未找到访问凭据，请先完成登录或注入环境变量" },
+    { "code": "CREDENTIAL_STORE_ERROR", "class": "local_error", "exit_code": 1, "http_status": null, "message": "读取本地凭据存储失败" },
+    { "code": "CLI_CONFIG_INVALID", "class": "local_error", "exit_code": 1, "http_status": null, "message": "本地配置无效，请检查配置文件或环境变量" },
+
+    { "code": "PARAM_MISSING", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "缺少必填参数" },
+    { "code": "PARAM_INVALID", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "参数取值不合法" },
+    { "code": "PARAM_UNKNOWN", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "包含未定义的参数" },
+    { "code": "PARAM_OUT_OF_RANGE", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "参数超出允许范围" },
+    { "code": "TIME_RANGE_EXCEEDED", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "查询时间跨度超过允许上限" },
+    { "code": "QUERY_TOO_BROAD", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "查询范围过大，超出扫描预算，请缩小时间窗口或增加过滤条件" },
+    { "code": "PARAM_CONFLICT", "class": "invalid_argument", "exit_code": 2, "http_status": 400, "message": "参数组合冲突" },
+
+    { "code": "QUERY_TIMEOUT", "class": "timeout", "exit_code": 3, "http_status": 504, "message": "查询超时，请缩小时间范围或增加过滤条件后重试" },
+    { "code": "DOWNSTREAM_CANCELLED", "class": "timeout", "exit_code": 3, "http_status": 504, "message": "查询在执行过程中被终止" },
+
+    { "code": "TOKEN_EXPIRED", "class": "reauth_required", "exit_code": 4, "http_status": 401, "message": "身份凭据已过期，请刷新后重试" },
+    { "code": "TOKEN_INVALID", "class": "reauth_required", "exit_code": 4, "http_status": 401, "message": "身份凭据无效或签名校验失败" },
+    { "code": "TOKEN_REVOKED", "class": "reauth_required", "exit_code": 4, "http_status": 401, "message": "身份凭据已被吊销" },
+    { "code": "USER_CONTEXT_MISSING", "class": "reauth_required", "exit_code": 4, "http_status": 401, "message": "缺少委托用户身份，无法确定权限范围" },
+    { "code": "REFRESH_NOT_AVAILABLE", "class": "reauth_required", "exit_code": 4, "http_status": null, "message": "当前登录方式不支持刷新凭据，请重新登录" },
+
+    { "code": "DEVICE_NOT_AUTHORIZED", "class": "forbidden", "exit_code": 5, "http_status": 403, "message": "无权查询目标设备" },
+    { "code": "TOOL_NOT_AUTHORIZED", "class": "forbidden", "exit_code": 5, "http_status": 403, "message": "无权调用目标工具" },
+    { "code": "TIME_WINDOW_DENIED", "class": "forbidden", "exit_code": 5, "http_status": 403, "message": "当前时间不在允许的调用时间窗内" },
+    { "code": "AGENT_SUSPENDED", "class": "forbidden", "exit_code": 5, "http_status": 403, "message": "该 Agent 实例已被停用" },
+
+    { "code": "RATE_LIMITED", "class": "retryable", "exit_code": 6, "http_status": 429, "message": "调用频率超限，请稍后重试" },
+    { "code": "CONCURRENCY_LIMITED", "class": "retryable", "exit_code": 6, "http_status": 503, "message": "并发已满，请稍后重试" },
+    { "code": "CIRCUIT_OPEN", "class": "retryable", "exit_code": 6, "http_status": 503, "message": "下游服务临时不可用（熔断保护中），请稍后重试" },
+    { "code": "UPSTREAM_UNAVAILABLE", "class": "retryable", "exit_code": 6, "http_status": 502, "message": "上游服务暂时不可用，请稍后重试" },
+    { "code": "EXECUTOR_OVERLOADED", "class": "retryable", "exit_code": 6, "http_status": 503, "message": "执行代理负载已满，请稍后重试" },
+    { "code": "SOURCE_UNREACHABLE", "class": "retryable", "exit_code": 6, "http_status": 502, "message": "目标设备的日志源暂时不可达，请稍后重试" },
+
+    { "code": "TOOL_NOT_FOUND", "class": "not_found", "exit_code": 7, "http_status": 404, "message": "请求的工具不可用" },
+    { "code": "TOOL_DISABLED", "class": "not_found", "exit_code": 7, "http_status": 404, "message": "请求的工具不可用" },
+    { "code": "DEVICE_NOT_FOUND", "class": "not_found", "exit_code": 7, "http_status": 404, "message": "目标设备不存在或不在可查询范围" },
+    { "code": "LOG_SOURCE_UNAVAILABLE", "class": "not_found", "exit_code": 7, "http_status": 404, "message": "目标设备的日志源不可用" },
+    { "code": "LOG_FORMAT_UNSUPPORTED", "class": "not_found", "exit_code": 7, "http_status": 409, "message": "目标日志格式不受支持或错误行比例过高" },
+    { "code": "CONTRACT_VERSION_UNSUPPORTED", "class": "not_found", "exit_code": 7, "http_status": 400, "message": "契约版本不受支持，请升级客户端" },
+
+    { "code": "APPROVAL_REQUIRED", "class": "needs_approval", "exit_code": 8, "http_status": 403, "message": "该操作为高风险操作，需要人工审批后执行" }
+  ]
+}
