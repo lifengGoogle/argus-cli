@@ -26,6 +26,15 @@ func TestDetectInstallMethod(t *testing.T) {
 	if err := os.WriteFile(cellarBin, []byte("x"), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	// cask 安装的真实布局是 Caskroom 而非 Cellar
+	caskroom := filepath.Join(home, "opt", "homebrew", "Caskroom", "argus-cli", "0.2.0")
+	if err := os.MkdirAll(caskroom, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	caskBin := filepath.Join(caskroom, "argus-cli")
+	if err := os.WriteFile(caskBin, []byte("x"), 0o755); err != nil {
+		t.Fatal(err)
+	}
 	// brew 的 /opt/homebrew/bin 软链：解析后应落在 Cellar
 	linkDir := filepath.Join(home, "opt", "homebrew", "bin")
 	if err := os.MkdirAll(linkDir, 0o755); err != nil {
@@ -61,6 +70,7 @@ func TestDetectInstallMethod(t *testing.T) {
 	}{
 		{link, "", "", InstallBrew},                                   // 软链解析进 Cellar → brew
 		{cellarBin, "", "", InstallBrew},                              // 直连 Cellar → brew
+		{caskBin, "", "", InstallBrew},                                // Caskroom（cask 布局）→ brew
 		{goBinFile, "", "", InstallGoInstall},                         // $HOME/go/bin → go-install
 		{gpFile, "", filepath.Join(home, "gopath"), InstallGoInstall}, // GOPATH/bin → go-install
 		{plain, filepath.Dir(plain), "", InstallGoInstall},            // GOBIN 命中 → go-install

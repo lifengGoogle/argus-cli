@@ -17,7 +17,7 @@ const (
 )
 
 // DetectInstallMethod 按二进制真实路径特征判定安装方式：
-// - brew：解析软链后落在 Homebrew Cellar（/opt/homebrew、/usr/local Homebrew 前缀）；
+// - brew：解析软链后落在 Homebrew Cellar（formula）或 Caskroom（cask，argus-cli 走此形态）；
 // - go-install：位于 GOBIN / GOPATH/bin / $HOME/go/bin；
 // - 其余按 tarball / unknown 处理，均允许自替换。
 func DetectInstallMethod(exePath, home, gobin, gopath string) string {
@@ -57,8 +57,9 @@ func normalizePath(p string) string {
 }
 
 func isBrewCellar(path string) bool {
-	// Apple Silicon 前缀 /opt/homebrew；Intel 与 Linuxbrew 前缀 /usr/local 下必经 Cellar 段
+	// Cellar=formula 布局；Caskroom=cask 布局（argus-cli 经 homebrew_casks 安装的真实路径）
 	return strings.Contains(path, "/Cellar/") ||
+		strings.Contains(path, "/Caskroom/") ||
 		strings.Contains(path, "/homebrew/Cellar/")
 }
 
